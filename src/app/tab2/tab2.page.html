@@ -1,17 +1,53 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+  <ion-toolbar class="hero-villain-gradient">
+    <ion-title>Mis Favoritos</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="catalog-bg">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
+      <ion-title size="large">Favoritos</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <div *ngIf="favorites.length === 0" class="empty-state">
+    <ion-icon name="heart-dislike" color="medium"></ion-icon>
+    <h3>Sin favoritos aún</h3>
+    <p>Colecciona a tus personajes preferidos aquí.</p>
+    <ion-button routerLink="/tabs/tab1" fill="outline" color="primary">
+      Ir al Catálogo
+    </ion-button>
+  </div>
+
+  <ion-grid *ngIf="favorites.length > 0">
+    <ion-row>
+      <ion-col size="6" size-md="4" size-lg="3" *ngFor="let char of favorites">
+        
+        <ion-card class="comic-card vip-card" [routerLink]="['/character', char.id]">
+          
+          <div class="image-container">
+            <img [src]="char.image" [alt]="char.name" />
+            
+            <div class="delete-btn" (click)="removeFavorite($event, char.id)">
+              <ion-icon name="trash" color="danger"></ion-icon>
+            </div>
+          </div>
+          
+          <ion-card-header>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <ion-card-subtitle>{{ char.universe }}</ion-card-subtitle>
+              <ion-badge color="tertiary" style="color: black;">
+                {{ char.rating }} ★
+              </ion-badge>
+            </div>
+            <ion-card-title>{{ char.name }}</ion-card-title>
+          </ion-card-header>
+
+        </ion-card>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
 </ion-content>

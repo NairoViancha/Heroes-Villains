@@ -1,0 +1,99 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="hero-villain-gradient">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1" text="" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="color: white;">{{ character?.name }}</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleFavorite()">
+        <ion-icon [name]="isFavorite ? 'heart' : 'heart-outline'" [color]="isFavorite ? 'danger' : 'light'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" *ngIf="character" class="detail-content">
+  
+  <div class="hero-image-container" style="height: 25vh;">
+    <img [src]="character.image" [alt]="character.name" />
+    <div class="gradient-overlay"></div>
+  </div>
+
+  <div class="info-sheet">
+    
+<div class="sheet-header">
+      <h1>{{ character.name }}</h1>
+      <p class="aliases">"{{ character.aliases.join(', ') }}"</p>
+      
+      <ion-button *ngIf="character.links?.wiki" (click)="openWiki()" fill="outline" shape="round" color="secondary" size="small" style="margin-top: 10px;">
+        <ion-icon slot="start" name="globe"></ion-icon>
+        Ver Biografía
+      </ion-button>
+    </div>
+
+    <div class="section-title">
+      <h3>Nivel de Poder</h3>
+      <div class="divider"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-row">
+        <div class="stat-label">
+          <ion-icon name="globe" color="tertiary"></ion-icon>
+          <span>Inteligencia</span>
+        </div>
+        <div class="bar-container">
+          <ion-progress-bar [value]="character.powerStats.intelligence / 100" color="tertiary"></ion-progress-bar>
+        </div>
+        <span class="stat-value">{{ character.powerStats.intelligence }}</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <ion-icon name="flash" color="danger"></ion-icon>
+          <span>Fuerza</span>
+        </div>
+        <div class="bar-container">
+          <ion-progress-bar [value]="character.powerStats.strength / 100" color="danger"></ion-progress-bar>
+        </div>
+        <span class="stat-value">{{ character.powerStats.strength }}</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <ion-icon name="information-circle" color="warning"></ion-icon>
+          <span>Velocidad</span>
+        </div>
+        <div class="bar-container">
+          <ion-progress-bar [value]="character.powerStats.speed / 100" color="warning"></ion-progress-bar>
+        </div>
+        <span class="stat-value">{{ character.powerStats.speed }}</span>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h3>Habilidades</h3>
+      <div class="divider"></div>
+    </div>
+
+    <div class="chips-container">
+      <ion-chip *ngFor="let power of character.powers" color="dark" outline="true">
+        <ion-label>{{ power }}</ion-label>
+      </ion-chip>
+    </div>
+
+    <div class="section-title" *ngIf="character.weaknesses.length > 0">
+      <h3>Debilidades</h3>
+      <div class="divider"></div>
+    </div>
+
+    <div class="chips-container">
+      <ion-chip *ngFor="let weak of character.weaknesses" color="danger" outline="true">
+        <ion-icon name="skull"></ion-icon>
+        <ion-label>{{ weak }}</ion-label>
+      </ion-chip>
+    </div>
+
+  </div>
+</ion-content>

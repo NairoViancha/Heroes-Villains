@@ -1,17 +1,41 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+  <ion-toolbar class="hero-villain-gradient">
+    <ion-title>Ajustes</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
+      <ion-title size="large">Ajustes</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <ion-list lines="full">
+    <ion-item>
+      <ion-icon slot="start" name="moon" color="primary"></ion-icon>
+      <ion-label>
+        Modo Oscuro
+        <p>Reduce la fatiga visual</p>
+      </ion-label>
+      <ion-toggle slot="end" (ionChange)="toggleTheme($event)"></ion-toggle>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon slot="start" name="language" color="secondary"></ion-icon>
+      <ion-label>Idioma</ion-label>
+      <ion-note slot="end">Español</ion-note>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon slot="start" name="information-circle" color="medium"></ion-icon>
+      <ion-label>Versión</ion-label>
+      <ion-note slot="end">1.0.0</ion-note>
+    </ion-item>
+  </ion-list>
+  
+  <div style="text-align: center; margin-top: 30px; opacity: 0.5;">
+    <p>Héroes & Villanos</p>
+    <p>Desarrollado por Nairo y Jesus</p>
+  </div>
 </ion-content>
